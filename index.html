@@ -1,167 +1,848 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-    <title>Chuyển đổi số Du lịch 2025</title>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyển Đổi Số Trong Doanh Nghiệp Lữ Hành Và Điểm Đến Du Lịch</title>
     <style>
-        :root {
-            --r-main-color: #ffffff;
-            --r-heading-color: #38bdf8;
-            --r-link-color: #38bdf8;
-            --r-selection-background: #38bdf8;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .reveal h1, .reveal h2, .reveal h3 {
-            text-transform: none !important;
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            width: 960px;
+            height: 540px;
+            margin: 0 auto 20px;
+            display: flex;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Theme Dark */
+        .slide {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        .slide h1 {
+            font-size: 3rem;
+            color: #38bdf8;
+            margin: 0;
+        }
+
+        .slide h2 {
+            font-size: 2.25rem;
+            color: #38bdf8;
+            margin: 0;
+        }
+
+        .slide h3 {
+            font-size: 1.75rem;
+            color: #38bdf8;
+            margin: 0;
+        }
+
+        .slide p {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .slide ul {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            margin-left: 2rem;
+            line-height: 1.8;
+        }
+
+        .slide li {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Layout Classes */
+        .col { flex-direction: column; }
+        .row { flex-direction: row; }
+        .center {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .p-16 { padding: 4rem; }
+        .p-12 { padding: 3rem; }
+        .p-8 { padding: 2rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mt-8 { margin-top: 2rem; }
+        .gap-lg { gap: 1.5rem; }
+        .gap-xl { gap: 2rem; }
+        .fill-width { flex: 1; }
+        .fill-height { flex: 1; display: flex; flex-direction: column; }
+
+        /* Card Styles */
+        .card {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            padding: 2rem;
+            border-radius: 0;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        /* Statistics Box */
+        .stat-box {
+            background-color: #1e293b;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            color: #38bdf8;
             font-weight: bold;
         }
-        .reveal .slides section {
-            text-align: left;
+
+        .stat-label {
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
         }
-        .highlight { color: #38bdf8; font-weight: bold; }
-        .bullet-point { margin-bottom: 15px !important; }
-        .center-text { text-align: center !important; }
+
+        /* Chart Container */
+        .chart-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+        }
+
+        .chart-placeholder {
+            width: 90%;
+            height: 90%;
+            background-color: rgba(56, 189, 248, 0.1);
+            border: 2px solid #38bdf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+            font-size: 1rem;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        /* Icon Styles */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .icon-item {
+            text-align: center;
+        }
+
+        .icon-symbol {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .icon-label {
+            color: #cbd5e1;
+            font-size: 0.875rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            display: flex;
+            width: 100%;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+
+        .timeline-item {
+            flex: 1;
+            background-color: #1e293b;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .timeline-item::after {
+            content: "→";
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            color: #38bdf8;
+            font-size: 2rem;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-number {
+            background-color: #38bdf8;
+            color: #0f172a;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+
+        .timeline-label {
+            color: #38bdf8;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            padding: 0.75rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        tr:hover td {
+            background-color: #334155;
+        }
+
+        /* Accent Styles */
+        .accent-box {
+            background-color: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid #38bdf8;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .accent-box p {
+            color: #cbd5e1;
+        }
+
+        /* Number Badge */
+        .badge {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 0.5rem 1rem;
+            border-radius: 0;
+            font-weight: bold;
+            margin: 0.25rem;
+        }
+
+        /* Footer */
+        .slide-footer {
+            position: absolute;
+            bottom: 1rem;
+            right: 2rem;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Image Placeholder */
+        .img-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+            border: 2px dashed #38bdf8;
+            border-radius: 8px;
+        }
     </style>
 </head>
-<body>
-    <div class="reveal">
-        <div class="slides">
+<body class="theme-dark">
 
-            <section class="center-text">
-                <h1 style="font-size: 2.5em;">CHUYỂN ĐỔI SỐ TRONG <br><span class="highlight">DOANH NGHIỆP LỮ HÀNH</span></h1>
-                <h3>VÀ ĐIỂM ĐẾN DU LỊCH</h3>
-                <p>Báo cáo xu hướng ngành 2024 - 2025</p>
-                <p style="font-size: 0.6em; opacity: 0.7;">Người trình bày: [Tên của bạn]</p>
-            </section>
+    <!-- SLIDE 1: TITLE SLIDE -->
+    <section class="slide p-16 col center" style="background-color: #020617;">
+        <h1 style="color: #38bdf8; font-size: 3.75rem; margin-bottom: 1rem;">Chuyển Đổi Số</h1>
+        <h2 style="color: #38bdf8; font-size: 2.5rem; margin-bottom: 2rem;">Doanh Nghiệp Lữ Hành & Điểm Đến Du Lịch</h2>
+        <p style="font-size: 1.5rem; color: #cbd5e1; margin-bottom: 3rem;">Xu Hướng, Giải Pháp & Tương Lai</p>
+        <p style="font-size: 1rem; color: #94a3b8;">Thuyết Trình Luận Văn Tiến Sĩ • 30 Phút</p>
+    </section>
 
-            <section>
-                <h2>📊 Tổng quan nội dung</h2>
-                <ul>
-                    <li class="bullet-point">Cơ sở lý luận & Vai trò chiến lược</li>
-                    <li class="bullet-point">Thực trạng du lịch Việt Nam <span class="highlight">2024-2025</span></li>
-                    <li class="bullet-point">Hệ sinh thái công nghệ đột phá (AI, VR, IoT)</li>
-                    <li class="bullet-point">Cơ hội, thách thức & Giải pháp hành động</li>
-                    <li class="bullet-point">Tầm nhìn chiến lược đến năm 2030</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>🎓 Khái niệm Chuyển đổi số</h2>
-                <ul>
-                    <li class="bullet-point">Thay đổi toàn diện mô hình kinh doanh dựa trên <span class="highlight">Dữ liệu</span></li>
-                    <li class="bullet-point">3 cấp độ: Số hóa thông tin ➔ Số hóa quy trình ➔ Chuyển đổi số</li>
-                    <li class="bullet-point">Lấy du khách làm trung tâm trên mọi điểm chạm số</li>
-                    <li class="bullet-point">Xây dựng văn hóa số linh hoạt và thích ứng nhanh</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>💎 Tầm quan trọng cốt lõi</h2>
-                <ul>
-                    <li class="bullet-point"><span class="highlight">Cá nhân hóa:</span> Thiết kế hành trình độc bản</li>
-                    <li class="bullet-point"><span class="highlight">Hiệu suất:</span> Giảm 40% chi phí vận hành thủ công</li>
-                    <li class="bullet-point"><span class="highlight">Kết nối:</span> Xóa bỏ rào cản giữa lữ hành và điểm đến</li>
-                    <li class="bullet-point"><span class="highlight">Dữ liệu:</span> Ra quyết định kinh doanh chính xác</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>📈 Thực trạng VN 2024-2025</h2>
-                <ul>
-                    <li class="bullet-point">Đón <span class="highlight">18 triệu</span> lượt khách quốc tế (Dự báo 2024)</li>
-                    <li class="bullet-point"><span class="highlight">85%</span> du khách tìm kiếm & đặt dịch vụ trực tuyến</li>
-                    <li class="bullet-point">75% giao dịch là thanh toán không tiền mặt</li>
-                    <li class="bullet-point">100% các tỉnh thành vận hành App du lịch thông minh</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>🚀 Công nghệ AI & Big Data</h2>
-                <ul>
-                    <li class="bullet-point"><span class="highlight">Generative AI:</span> Tự động lập lịch trình tour</li>
-                    <li class="bullet-point"><span class="highlight">Chatbot 24/7:</span> Hỗ trợ đa ngôn ngữ tức thì</li>
-                    <li class="bullet-point"><span class="highlight">Big Data:</span> Dự báo luồng khách và hành vi chi tiêu</li>
-                    <li class="bullet-point"><span class="highlight">Dashboard:</span> Quản trị doanh nghiệp theo thời gian thực</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>🕶️ Virtual Tour & Blockchain</h2>
-                <ul>
-                    <li class="bullet-point"><span class="highlight">VR 360:</span> Trải nghiệm điểm đến ảo trước khi đặt chỗ</li>
-                    <li class="bullet-point"><span class="highlight">AR:</span> Tái hiện lịch sử tại các di tích di sản</li>
-                    <li class="bullet-point"><span class="highlight">Blockchain:</span> Bảo mật dữ liệu & Minh bạch đánh giá</li>
-                    <li class="bullet-point"><span class="highlight">Smart Contract:</span> Tự động hóa giao dịch giữa các đối tác</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>🌟 Cơ hội phát triển</h2>
-                <ul>
-                    <li class="bullet-point">Tiếp cận trực tiếp thị trường <span class="highlight">Toàn cầu</span></li>
-                    <li class="bullet-point">Phát triển các dòng sản phẩm "Du lịch thông minh"</li>
-                    <li class="bullet-point">Tăng doanh thu từ hệ thống gợi ý (Upselling)</li>
-                    <li class="bullet-point">Quản lý tài nguyên điểm đến bền vững hơn</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>⚠️ Thách thức chính</h2>
-                <ul>
-                    <li class="bullet-point"><span class="highlight">Nguồn vốn:</span> Chi phí đầu tư hạ tầng số ban đầu lớn</li>
-                    <li class="bullet-point"><span class="highlight">Nhân sự:</span> Thiếu hụt chuyên gia thạo cả du lịch & công nghệ</li>
-                    <li class="bullet-point"><span class="highlight">Bảo mật:</span> Nguy cơ rò rỉ dữ liệu cá nhân du khách</li>
-                    <li class="bullet-point"><span class="highlight">Đồng bộ:</span> Khoảng cách công nghệ giữa các địa phương</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>✅ Giải pháp & Khuyến nghị</h2>
-                <ul>
-                    <li class="bullet-point">Xây dựng <span class="highlight">Trục dữ liệu</span> du lịch quốc gia liên thông</li>
-                    <li class="bullet-point">Ưu tiên chuyển đổi bộ phận Sale & Marketing trước</li>
-                    <li class="bullet-point">Đào tạo lại (Reskilling) nhân sự hiện có về AI</li>
-                    <li class="bullet-point">Hợp tác Công - Tư (PPP) phát triển hạ tầng số</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>🌍 Tầm nhìn 2025-2030</h2>
-                <ul>
-                    <li class="bullet-point"><span class="highlight">Chuyển đổi kép:</span> Số hóa đi đôi với Xanh hóa</li>
-                    <li class="bullet-point"><span class="highlight">Metaverse:</span> Không gian du lịch ảo kết nối thực tế</li>
-                    <li class="bullet-point"><span class="highlight">Touchless:</span> Trải nghiệm không chạm toàn diện</li>
-                    <li class="bullet-point"><span class="highlight">AI Assistant:</span> Trợ lý ảo đồng hành suốt chuyến đi</li>
-                </ul>
-            </section>
-
-            <section class="center-text">
-                <h2 class="highlight">KẾT LUẬN</h2>
-                <p>"Số hóa để vươn xa - Kết nối để bền vững"</p>
-                <div style="margin-top: 50px; font-size: 1.5em; border-top: 1px solid #38bdf8; padding-top: 20px;">
-                    Cảm ơn thầy cô và các bạn đã lắng nghe!
-                </div>
-                <p style="font-size: 0.8em; color: #38bdf8;">Q&A Session</p>
-            </section>
-
+    <!-- SLIDE 2: OVERVIEW -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-8" style="color: #38bdf8;">Tổng Quan Nội Dung</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-number">1</div>
+                <div class="timeline-label">Mở Đầu</div>
+                <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">3 phút</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-number">2</div>
+                <div class="timeline-label">Cơ Sở Lý Thuyết</div>
+                <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">5 phút</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-number">3</div>
+                <div class="timeline-label">Tình Hình Hiện Tại</div>
+                <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">8 phút</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-number">4</div>
+                <div class="timeline-label">Giải Pháp</div>
+                <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">11 phút</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-number">5</div>
+                <div class="timeline-label">Kết Luận</div>
+                <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">3 phút</p>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
-    <script>
-        Reveal.initialize({
-            hash: true,
-            controls: true,
-            progress: true,
-            center: true,
-            transition: 'slide' // slide/fade/convex/concave/zoom
-        });
-    </script>
+    <!-- SLIDE 3: STATISTICS WITH CHART -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Số Liệu Du Lịch Việt Nam 2024-2025</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; width: 100%; height: 450px;">
+            <!-- Statistics Column -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div class="stat-box" style="flex: 1;">
+                    <div class="stat-number">17,5M</div>
+                    <div class="stat-label">Khách Quốc Tế 2024<br/><span style="color: #10b981;">(↑ 39,5% YoY)</span></div>
+                </div>
+                <div class="stat-box" style="flex: 1;">
+                    <div class="stat-number">5,9B USD</div>
+                    <div class="stat-label">Doanh Thu Online 2025</div>
+                </div>
+                <div class="stat-box" style="flex: 1;">
+                    <div class="stat-number">75%</div>
+                    <div class="stat-label">Đặt Chỗ Online<br/>(Khách Quốc Tế)</div>
+                </div>
+            </div>
+            <!-- Chart Column -->
+            <div style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%); padding: 1.5rem; border-radius: 0; display: flex; flex-direction: column; justify-content: center;">
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <div style="font-size: 2rem; color: #38bdf8; font-weight: bold;">Phục Hồi Du Lịch Việt Nam</div>
+                </div>
+                <div style="display: flex; align-items: flex-end; justify-content: space-around; height: 250px; gap: 1rem;">
+                    <!-- Year 2020 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 30px; height: 80px; background-color: #ef4444; border-radius: 2px; margin-bottom: 0.5rem;"></div>
+                        <div style="color: #cbd5e1; font-size: 0.75rem; text-align: center;">2020<br/>3.8M</div>
+                    </div>
+                    <!-- Year 2021 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 30px; height: 50px; background-color: #f97316; border-radius: 2px; margin-bottom: 0.5rem;"></div>
+                        <div style="color: #cbd5e1; font-size: 0.75rem; text-align: center;">2021<br/>2M</div>
+                    </div>
+                    <!-- Year 2022 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 30px; height: 95px; background-color: #eab308; border-radius: 2px; margin-bottom: 0.5rem;"></div>
+                        <div style="color: #cbd5e1; font-size: 0.75rem; text-align: center;">2022<br/>3.7M</div>
+                    </div>
+                    <!-- Year 2023 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 30px; height: 205px; background-color: #06b6d4; border-radius: 2px; margin-bottom: 0.5rem;"></div>
+                        <div style="color: #cbd5e1; font-size: 0.75rem; text-align: center;">2023<br/>12.6M</div>
+                    </div>
+                    <!-- Year 2024 -->
+                    <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
+                        <div style="width: 30px; height: 285px; background-color: #38bdf8; border-radius: 2px; margin-bottom: 0.5rem;"></div>
+                        <div style="color: #cbd5e1; font-size: 0.75rem; text-align: center;">2024<br/>17.5M</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 1rem; color: #94a3b8; font-size: 0.85rem;">
+                    Khách quốc tế (triệu lượt)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: TECHNOLOGIES -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">7 Công Nghệ Cốt Lõi</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; flex: 1;">
+            <div class="card">
+                <h3>🤖 AI & Machine Learning</h3>
+                <p style="font-size: 0.9rem;">Gợi ý cá nhân hóa, giá động, dự đoán nhu cầu</p>
+            </div>
+            <div class="card">
+                <h3>📊 Big Data Analytics</h3>
+                <p style="font-size: 0.9rem;">Phân tích hành vi, tối ưu marketing</p>
+            </div>
+            <div class="card">
+                <h3>🌐 IoT</h3>
+                <p style="font-size: 0.9rem;">Phòng thông minh, giám sát thời gian thực</p>
+            </div>
+            <div class="card">
+                <h3>⛓️ Blockchain</h3>
+                <p style="font-size: 0.9rem;">Thanh toán an toàn, loyalty program</p>
+            </div>
+            <div class="card">
+                <h3>🥽 VR/AR</h3>
+                <p style="font-size: 0.9rem;">Tour ảo, xem trước điểm đến</p>
+            </div>
+            <div class="card">
+                <h3>☁️ Cloud Computing</h3>
+                <p style="font-size: 0.9rem;">Quản lý tập trung, giảm chi phí IT</p>
+            </div>
+            <div class="card" style="grid-column: 1 / 3;">
+                <h3>🤖 Chatbot & Automation</h3>
+                <p style="font-size: 0.9rem;">Hỗ trợ 24/7, tự động đặt phòng, giảm 40% công việc thủ công</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: CURRENT STATUS -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Thực Trạng CĐS: Thành Tựu</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; flex: 1;">
+            <div class="card">
+                <h3 style="font-size: 1.5rem;">🏛️ Cấp Quốc Gia</h3>
+                <ul style="font-size: 0.9rem; margin-left: 1rem;">
+                    <li>Ứng dụng Vietnam Travel</li>
+                    <li>Nền tảng Visit Vietnam (12/2025)</li>
+                    <li>AI Travel Assistant</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.5rem;">🏙️ Cấp Địa Phương</h3>
+                <ul style="font-size: 0.9rem; margin-left: 1rem;">
+                    <li>Hà Nội: 300+ điểm du lịch số hóa</li>
+                    <li>TP.HCM: Cổng 1022, bản đồ 360°</li>
+                    <li>Đà Nẵng: "One touch" app</li>
+                </ul>
+            </div>
+            <div class="card" style="grid-column: 1 / 3;">
+                <h3 style="font-size: 1.5rem;">🏢 Cấp Doanh Nghiệp</h3>
+                <ul style="font-size: 0.9rem; margin-left: 1rem;">
+                    <li><strong>PYS Travel:</strong> Giảm 30% thời gian xử lý thủ công</li>
+                    <li><strong>Vietravel:</strong> Cloud Yanolja, AI marketing</li>
+                    <li><strong>Furama & The Grand Hồ Tràm:</strong> Chatbot AI, check-in trực tuyến</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: CHALLENGES -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Năm Thách Thức Lớn</h2>
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;">
+            <div class="card" style="padding: 1.5rem; background-color: rgba(217, 70, 71, 0.2); border-left: 3px solid #d94647;">
+                <h3 style="font-size: 1.25rem; color: #f87171;">👥</h3>
+                <p style="font-size: 0.85rem;"><strong>Nhân Lực</strong><br/>Thiếu kỹ năng số</p>
+            </div>
+            <div class="card" style="padding: 1.5rem; background-color: rgba(217, 70, 71, 0.2); border-left: 3px solid #d94647;">
+                <h3 style="font-size: 1.25rem; color: #f87171;">💰</h3>
+                <p style="font-size: 0.85rem;"><strong>Vốn</strong><br/>Chi phí lớn</p>
+            </div>
+            <div class="card" style="padding: 1.5rem; background-color: rgba(217, 70, 71, 0.2); border-left: 3px solid #d94647;">
+                <h3 style="font-size: 1.25rem; color: #f87171;">🏗️</h3>
+                <p style="font-size: 0.85rem;"><strong>Hạ Tầng</strong><br/>Chưa đồng bộ</p>
+            </div>
+            <div class="card" style="padding: 1.5rem; background-color: rgba(217, 70, 71, 0.2); border-left: 3px solid #d94647;">
+                <h3 style="font-size: 1.25rem; color: #f87171;">📊</h3>
+                <p style="font-size: 0.85rem;"><strong>Dữ Liệu</strong><br/>Chưa chuẩn hóa</p>
+            </div>
+            <div class="card" style="padding: 1.5rem; background-color: rgba(217, 70, 71, 0.2); border-left: 3px solid #d94647;">
+                <h3 style="font-size: 1.25rem; color: #f87171;">🔐</h3>
+                <p style="font-size: 0.85rem;"><strong>An Ninh</strong><br/>Rủi ro cao</p>
+            </div>
+        </div>
+        <div class="accent-box" style="margin-top: 1rem;">
+            <p style="font-size: 0.95rem;"><strong>Phụ thuộc OTA quốc tế:</strong> Traveloka 42%, Agoda 39%, Booking 38%</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: ROADMAP -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Lộ Trình CĐS 4 Giai Đoạn</h2>
+        <div style="display: flex; gap: 0.75rem; justify-content: space-between; width: 100%;">
+            <div style="flex: 1; background-color: #7dd3fc; color: #0f172a; padding: 1.5rem; text-align: center;">
+                <div style="font-weight: bold; font-size: 1.1rem;">Giai Đoạn 1</div>
+                <div style="font-size: 0.9rem; margin-top: 0.5rem;">Số Hóa Cơ Bản</div>
+                <div style="font-size: 0.8rem; margin-top: 0.5rem;">0-12 tháng</div>
+                <ul style="font-size: 0.75rem; margin-top: 0.75rem; text-align: left; margin-left: 1rem;">
+                    <li>Website</li>
+                    <li>E-payment</li>
+                    <li>Data chuẩn</li>
+                </ul>
+            </div>
+            <div style="flex: 1; background-color: #38bdf8; color: #0f172a; padding: 1.5rem; text-align: center;">
+                <div style="font-weight: bold; font-size: 1.1rem;">Giai Đoạn 2</div>
+                <div style="font-size: 0.9rem; margin-top: 0.5rem;">Cloud Platform</div>
+                <div style="font-size: 0.8rem; margin-top: 0.5rem;">12-18 tháng</div>
+                <ul style="font-size: 0.75rem; margin-top: 0.75rem; text-align: left; margin-left: 1rem;">
+                    <li>CRM</li>
+                    <li>Booking</li>
+                    <li>Tài chính</li>
+                </ul>
+            </div>
+            <div style="flex: 1; background-color: #0ea5e9; color: #f1f5f9; padding: 1.5rem; text-align: center;">
+                <div style="font-weight: bold; font-size: 1.1rem;">Giai Đoạn 3</div>
+                <div style="font-size: 0.9rem; margin-top: 0.5rem;">Tích Hợp & Tự Động</div>
+                <div style="font-size: 0.8rem; margin-top: 0.5rem;">18-24 tháng</div>
+                <ul style="font-size: 0.75rem; margin-top: 0.75rem; text-align: left; margin-left: 1rem;">
+                    <li>Liên kết hệ thống</li>
+                    <li>Tự động chăm sóc</li>
+                    <li>Big Data</li>
+                </ul>
+            </div>
+            <div style="flex: 1; background-color: #0284c7; color: #f1f5f9; padding: 1.5rem; text-align: center;">
+                <div style="font-weight: bold; font-size: 1.1rem;">Giai Đoạn 4</div>
+                <div style="font-size: 0.9rem; margin-top: 0.5rem;">Trí Tuệ Hóa</div>
+                <div style="font-size: 0.8rem; margin-top: 0.5rem;">24+ tháng</div>
+                <ul style="font-size: 0.75rem; margin-top: 0.75rem; text-align: left; margin-left: 1rem;">
+                    <li>AI cá nhân</li>
+                    <li>IoT thông minh</li>
+                    <li>Blockchain</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: SOLUTIONS -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">5 Giải Pháp Chính</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; font-size: 0.9rem;">
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">1️⃣ Lộ Trình CĐS</h3>
+                <p>4 giai đoạn rõ ràng, phù hợp năng lực DN</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">2️⃣ Cloud Computing</h3>
+                <p>Giảm 30% chi phí IT, rút ngắn 50% triển khai</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">3️⃣ Công Nghệ Hiện Đại</h3>
+                <p>VR/AR, IoT, Chatbot AI, Big Data</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">4️⃣ Đào Tạo Nhân Lực</h3>
+                <p>Kỹ năng CRM, marketing số, phân tích dữ liệu</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">5️⃣ Quản Trị Dữ Liệu</h3>
+                <p>Data warehouse, chuẩn hóa, bảo mật</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">6️⃣ Smart Destination</h3>
+                <p>WiFi, IoT, AR/VR, quản lý dòng khách</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: OPPORTUNITIES -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Cơ Hội Phát Triển 2025-2030</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+            <div class="accent-box">
+                <h3 style="color: #38bdf8; margin-bottom: 0.5rem;">📈 Thị Trường AI Bùng Nổ</h3>
+                <p><strong>28,7% CAGR</strong> từ 2024-2030<br/>2,95 tỷ USD → 13,38 tỷ USD</p>
+            </div>
+            <div class="accent-box">
+                <h3 style="color: #38bdf8; margin-bottom: 0.5rem;">👥 Gen Z Yêu Cầu AI</h3>
+                <p><strong>99%</strong> Gen Z Việt Nam mong muốn<br/>AI hỗ trợ lên kế hoạch du lịch</p>
+            </div>
+            <div class="accent-box" style="grid-column: 1 / 3;">
+                <h3 style="color: #38bdf8; margin-bottom: 0.5rem;">🏛️ Chính Sách Hỗ Trợ</h3>
+                <p>QĐ 1671/QĐ-TTg • QĐ 3570/QĐ-BVHTTDL • Chương trình CĐS Quốc Gia</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: TECHNOLOGIES APPLICATION -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Công Nghệ Trong Chăm Sóc Khách</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; flex: 1;">
+            <div class="card">
+                <h3 style="font-size: 1.3rem;">🥽 VR/AR</h3>
+                <p>Tour ảo, xem trước điểm đến, giảm tỷ lệ hủy booking</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.3rem;">🏠 IoT Thông Minh</h3>
+                <p>Phòng thông minh, điều khiển giọng nói, tiết kiệm năng lượng</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.3rem;">🤖 Chatbot AI</h3>
+                <p>Hỗ trợ 24/7, đa ngôn ngữ, giảm 40% công việc thủ công</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.3rem;">📊 Big Data</h3>
+                <p>Phân tích khách, marketing cá nhân hóa, dự báo xu hướng</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 11: BENEFITS WITH INFOGRAPHIC -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Lợi Ích Đạt Được (ROI)</h2>
+        <div style="display: flex; gap: 2rem; height: 380px;">
+            <!-- Left: Icons & Benefits -->
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <div style="background-color: #1e293b; padding: 1.5rem; border-left: 4px solid #10b981; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📈</div>
+                    <div style="font-size: 1.8rem; color: #10b981; font-weight: bold;">+15-20%</div>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin-top: 0.25rem;">Tăng Doanh Thu</p>
+                </div>
+                <div style="background-color: #1e293b; padding: 1.5rem; border-left: 4px solid #10b981; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💰</div>
+                    <div style="font-size: 1.8rem; color: #10b981; font-weight: bold;">-30%</div>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin-top: 0.25rem;">Chi Phí IT</p>
+                </div>
+                <div style="background-color: #1e293b; padding: 1.5rem; border-left: 4px solid #10b981; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⏱️</div>
+                    <div style="font-size: 1.8rem; color: #10b981; font-weight: bold;">-50%</div>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin-top: 0.25rem;">Thời Gian Triển</p>
+                </div>
+                <div style="background-color: #1e293b; padding: 1.5rem; border-left: 4px solid #10b981; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🤖</div>
+                    <div style="font-size: 1.8rem; color: #10b981; font-weight: bold;">-40%</div>
+                    <p style="color: #cbd5e1; font-size: 0.85rem; margin-top: 0.25rem;">Công Việc Thủ Công</p>
+                </div>
+            </div>
+            <!-- Right: ROI Timeline Chart -->
+            <div style="flex: 1; background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%); padding: 1.5rem; display: flex; flex-direction: column; justify-content: center;">
+                <div style="font-weight: bold; color: #38bdf8; margin-bottom: 1rem; text-align: center;">ROI Timeline (Tháng)</div>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <!-- Month 3 -->
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 60px; font-weight: bold; color: #cbd5e1; font-size: 0.9rem;">Tháng 3</div>
+                        <div style="flex: 1; background-color: #1e293b; height: 30px; border-radius: 0; display: flex; align-items: center; padding: 0 0.75rem;">
+                            <div style="width: 20%; height: 100%; background: linear-gradient(90deg, #f97316, #fb923c); border-radius: 0; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: #fff; font-size: 0.75rem; font-weight: bold;">20%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Month 6 -->
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 60px; font-weight: bold; color: #cbd5e1; font-size: 0.9rem;">Tháng 6</div>
+                        <div style="flex: 1; background-color: #1e293b; height: 30px; border-radius: 0; display: flex; align-items: center; padding: 0 0.75rem;">
+                            <div style="width: 45%; height: 100%; background: linear-gradient(90deg, #eab308, #facc15); border-radius: 0; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: #0f172a; font-size: 0.75rem; font-weight: bold;">45%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Month 12 -->
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 60px; font-weight: bold; color: #cbd5e1; font-size: 0.9rem;">Tháng 12</div>
+                        <div style="flex: 1; background-color: #1e293b; height: 30px; border-radius: 0; display: flex; align-items: center; padding: 0 0.75rem;">
+                            <div style="width: 70%; height: 100%; background: linear-gradient(90deg, #06b6d4, #22d3ee); border-radius: 0; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: #0f172a; font-size: 0.75rem; font-weight: bold;">70%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Month 24 -->
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 60px; font-weight: bold; color: #cbd5e1; font-size: 0.9rem;">Tháng 24</div>
+                        <div style="flex: 1; background-color: #1e293b; height: 30px; border-radius: 0; display: flex; align-items: center; padding: 0 0.75rem;">
+                            <div style="width: 100%; height: 100%; background: linear-gradient(90deg, #38bdf8, #0ea5e9); border-radius: 0; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: #0f172a; font-size: 0.75rem; font-weight: bold;">100% ROI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.8rem; color: #94a3b8; text-align: center;">Dự kiến hoàn vốn trong 18-24 tháng</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 12: OTA PLATFORMS WITH MARKET CHART -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Thị Trường OTA Việt Nam (7/2025)</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; width: 100%; height: 400px;">
+            <!-- Table Column -->
+            <div style="overflow-y: auto;">
+                <table style="margin-bottom: 1rem;">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left; font-size: 0.9rem;">Nền Tảng</th>
+                            <th style="text-align: center; font-size: 0.9rem;">Loại</th>
+                            <th style="text-align: center; font-size: 0.9rem;">Market Share</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: bold; font-size: 0.9rem;">🌍 Traveloka</td>
+                            <td style="text-align: center; font-size: 0.9rem;">Quốc Tế</td>
+                            <td style="text-align: center;"><span class="badge" style="font-size: 0.8rem;">42%</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold; font-size: 0.9rem;">🌍 Agoda</td>
+                            <td style="text-align: center; font-size: 0.9rem;">Quốc Tế</td>
+                            <td style="text-align: center;"><span class="badge" style="font-size: 0.8rem;">39%</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold; font-size: 0.9rem;">🌍 Booking</td>
+                            <td style="text-align: center; font-size: 0.9rem;">Quốc Tế</td>
+                            <td style="text-align: center;"><span class="badge" style="font-size: 0.8rem;">38%</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold; font-size: 0.9rem;">🇻🇳 Mytour</td>
+                            <td style="text-align: center; font-size: 0.9rem;">Nội Địa</td>
+                            <td style="text-align: center;"><span class="badge" style="background-color: #059669; font-size: 0.8rem;">3.03M</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold; font-size: 0.9rem;">🇻🇳 Vietjet</td>
+                            <td style="text-align: center; font-size: 0.9rem;">Nội Địa</td>
+                            <td style="text-align: center;"><span class="badge" style="background-color: #059669; font-size: 0.8rem;">2.76M</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold; font-size: 0.9rem;">🇻🇳 VNA</td>
+                            <td style="text-align: center; font-size: 0.9rem;">Nội Địa</td>
+                            <td style="text-align: center;"><span class="badge" style="background-color: #059669; font-size: 0.8rem;">2.33M</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Pie Chart Column -->
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div style="font-size: 1.1rem; color: #38bdf8; font-weight: bold; margin-bottom: 1rem; text-align: center;">Market Share<br/>OTA Booking</div>
+                <svg width="250" height="250" viewBox="0 0 100 100" style="margin: 0 auto;">
+                    <!-- Traveloka 42% - Blue -->
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#38bdf8" stroke-width="20" stroke-dasharray="131.88 314.159" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+                    <!-- Agoda 39% - Cyan -->
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#06b6d4" stroke-width="20" stroke-dasharray="122.38 314.159" stroke-dashoffset="-131.88" transform="rotate(-90 50 50)"/>
+                    <!-- Booking 38% - Teal -->
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#0d9488" stroke-width="20" stroke-dasharray="119.38 314.159" stroke-dashoffset="-254.26" transform="rotate(-90 50 50)"/>
+                </svg>
+                <div style="margin-top: 1rem; font-size: 0.8rem; color: #cbd5e1; text-align: center;">
+                    <div style="margin-bottom: 0.5rem;"><span style="display: inline-block; width: 12px; height: 12px; background-color: #38bdf8; margin-right: 0.5rem;"></span>Traveloka 42%</div>
+                    <div style="margin-bottom: 0.5rem;"><span style="display: inline-block; width: 12px; height: 12px; background-color: #06b6d4; margin-right: 0.5rem;"></span>Agoda 39%</div>
+                    <div><span style="display: inline-block; width: 12px; height: 12px; background-color: #0d9488; margin-right: 0.5rem;"></span>Booking 38%</div>
+                </div>
+            </div>
+        </div>
+        <div class="accent-box" style="margin-top: 1rem;">
+            <p style="font-size: 0.85rem;"><strong>Nhận xét:</strong> OTA quốc tế chiếm 119% (chồng lấp) • Nền tảng nội địa chỉ 8.12M lượt • Phụ thuộc quốc tế cao</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 13: VISION 2030 -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Tầm Nhìn Tương Lai 2025-2030</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; flex: 1;">
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">💎 Hyper-Personalization</h3>
+                <p style="font-size: 0.9rem;">AI điều chỉnh lịch trình real-time, trải nghiệm độc nhất cho mỗi khách</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">🌿 Sustainable Tourism AI</h3>
+                <p style="font-size: 0.9rem;">Tối ưu carbon footprint, giám sát tác động môi trường real-time</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">🌐 Metaverse Tourism</h3>
+                <p style="font-size: 0.9rem;">Tour ảo VR/AR sống động, preview chuyến đi trước khi book</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.2rem;">⛓️ Blockchain Loyalty</h3>
+                <p style="font-size: 0.9rem;">Ví kỹ thuật số NFT, chuyển đổi điểm thưởng linh hoạt</p>
+            </div>
+            <div class="card" style="grid-column: 1 / 3;">
+                <h3 style="font-size: 1.2rem;">🔗 Smart Destination Network</h3>
+                <p style="font-size: 0.9rem;">Các điểm đến kết nối dữ liệu, quản lý dòng khách liên vùng, trải nghiệm liền mạch</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 14: KEY RECOMMENDATIONS -->
+    <section class="slide p-16 col" style="background-color: #0f172a;">
+        <h2 class="mb-6" style="color: #38bdf8;">Khuyến Nghị Chính</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+            <div class="card">
+                <h3 style="font-size: 1.1rem;">🏢 Doanh Nghiệp</h3>
+                <ul style="font-size: 0.85rem;">
+                    <li>Xây lộ trình CĐS theo giai đoạn</li>
+                    <li>Ưu tiên con người & dữ liệu</li>
+                    <li>Dùng Cloud giảm chi phí</li>
+                    <li>Tích hợp AI/IoT dần dần</li>
+                    <li>Xây kênh trực tiếp</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.1rem;">🏛️ Nhà Nước</h3>
+                <ul style="font-size: 0.85rem;">
+                    <li>Hoàn thiện khung pháp lý</li>
+                    <li>Hỗ trợ tài chính cho DNNVV</li>
+                    <li>Đầu tư hạ tầng số</li>
+                    <li>Liên kết dữ liệu các cơ quan</li>
+                    <li>Đào tạo nhân lực</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 1.1rem;">🤝 Hiệp Hội</h3>
+                <ul style="font-size: 0.85rem;">
+                    <li>Tổ chức diễn đàn định kỳ</li>
+                    <li>Kết nối DN & nhà cung cấp</li>
+                    <li>Xây tiêu chuẩn dữ liệu</li>
+                    <li>Chia sẻ kinh nghiệm CĐS</li>
+                    <li>Tuyên truyền lợi ích</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 15: CONCLUSION -->
+    <section class="slide p-16 col center" style="background-color: #0f172a;">
+        <h2 class="mb-8" style="color: #38bdf8; font-size: 2.75rem;">Kết Luận</h2>
+        <div class="accent-box" style="max-width: 800px; margin-bottom: 1rem;">
+            <h3 style="color: #38bdf8; text-align: center; margin-bottom: 1rem;">4 Điểm Chính</h3>
+            <ol style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8;">
+                <li><strong>CĐS là tất yếu:</strong> Không phải lựa chọn, mà yêu cầu sống còn</li>
+                <li><strong>Tiến triển tích cực:</strong> 17,5M khách, 5,9B USD, 40+ địa phương</li>
+                <li><strong>Thách thức còn tồn tại:</strong> Nhân lực, vốn, hạ tầng, dữ liệu, an ninh</li>
+                <li><strong>Giải pháp toàn diện:</strong> Lộ trình rõ, công nghệ + con người + chính sách</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- SLIDE 16: THANK YOU -->
+    <section class="slide p-16 col center" style="background-color: #020617;">
+        <h1 style="color: #38bdf8; font-size: 3.5rem; margin-bottom: 2rem;">Cảm Ơn Quý Vị!</h1>
+        <h2 style="color: #cbd5e1; font-size: 1.5rem; margin-bottom: 3rem;">Đã Lắng Nghe Bài Thuyết Trình</h2>
+        <p style="color: #94a3b8; font-size: 1rem; margin-bottom: 0.5rem;">Chuyên Đề: Chuyển Đổi Số Trong Du Lịch Lữ Hành</p>
+        <p style="color: #94a3b8; font-size: 1rem; margin-bottom: 0.5rem;">Thời Gian: 30 Phút • Cấu Trúc: 5 Phần Luận Văn Tiến Sĩ</p>
+        <p style="color: #94a3b8; font-size: 1rem;">Số Slide: 16 • Dữ Liệu: 2024-2025</p>
+        <div style="margin-top: 2rem; color: #38bdf8; font-size: 1.1rem;">
+            <p><strong>Câu Hỏi?</strong></p>
+        </div>
+    </section>
+
 </body>
 </html>
